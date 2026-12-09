@@ -387,7 +387,7 @@ void resolve_host(const uint8_t &family, const in6_addr &ip, string &name)
 {
   struct hostent *hostinfo = NULL;
 
-  if ((hostinfo = gethostbyaddr((char *)&ip, sizeof(ip), family)) != NULL) {
+  if ((hostinfo = gethostbyaddr(&ip, family == AF_INET ? sizeof(struct in_addr) : sizeof(struct in6_addr), family)) != NULL) {
     name = hostinfo->h_name;
   } else {
     char str[NAMELEN];
